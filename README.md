@@ -1,3 +1,3 @@
 # Refloow-Process-Manager
+<img width="2550" height="1382" alt="Screenshot 2026-12-21 022841" src="https://github.com/user-attachments/assets/41827617-0900-4d51-9fab-998a2b4f2ece" />
 
-<img width="2547" height="1376" alt="image" src="https://github.com/user-attachments/assets/1905b054-5d24-4f5f-a380-b4796a1534a1" />
