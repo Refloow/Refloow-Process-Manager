@@ -8,8 +8,8 @@ Refloow Process Manager Official Github Repository
 **Refloow Process Manager** is built on a simple idea: keeping your scripts, bots, and scheduled jobs running 24/7 shouldn't require living inside a command prompt.
 
 [![License: AGPL v3](https://img.shields.io/badge/License-AGPL%20v3-blue.svg)](https://www.gnu.org/licenses/agpl-3.0)
-[![Node.js Version](https://img.shields.io/badge/node-%3E%3D%2020.10.0-brightgreen)](https://nodejs.org/)
-[![Version](https://img.shields.io/badge/version-1.0.1-orange)](https://github.com/Refloow/Refloow-Process-Manager)
+[![Node.js Version](https://img.shields.io/badge/node-%3E%3D%2022.22.1-brightgreen)](https://nodejs.org/)
+[![Version](https://img.shields.io/badge/version-1.0.0-orange)](https://github.com/Refloow/Refloow-Process-Manager)
 ![Badge](https://hitscounter.dev/api/hit?url=https%3A%2F%2Fgithub.com%2FRefloow%2FRefloow-Process-Manager&label=Views&icon=eye-fill&color=%23198754&message=&style=flat&tz=UTC)
 
 The goal of the project is to give everyday users, developers, and bot operators a clean desktop supervisor that auto-starts with the system, hides terminal clutter, recovers crashed scripts automatically, and streams full-color live logs from one dashboard. Everything runs locally on your machine with no accounts, no ads, and no data collection.
