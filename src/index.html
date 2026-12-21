@@ -8,13 +8,12 @@
     <link rel="stylesheet" href="styles.css" />
 </head>
 <body>
-    <!-- Your existing titlebar.js mounts into the top 34px region -->
     <div id="app-shell">
         <aside class="sidebar">
             <div class="sidebar-section">
                 <div class="sidebar-label">WORKSPACE</div>
                 <button class="nav-btn active" data-view="processes">Processes</button>
-                <button class="nav-btn" data-view="settings">Settings &amp; Pingdoe</button>
+                <button class="nav-btn" data-view="settings">Settings</button>
             </div>
 
             <div class="sidebar-section">
@@ -46,6 +45,8 @@
                         <p class="subtitle">Auto-start, keep alive, and monitor scripts without terminal windows.</p>
                     </div>
                     <div class="header-actions">
+                        <button id="btn-import" class="btn-ghost" title="Import process list from JSON">Import</button>
+                        <button id="btn-export" class="btn-ghost" title="Export process list to JSON">Export</button>
                         <button id="btn-start-all" class="btn-secondary">Start All</button>
                         <button id="btn-stop-all" class="btn-secondary">Stop All</button>
                         <button id="btn-add-process" class="btn-primary">+ Add Process</button>
@@ -106,7 +107,7 @@
                 <header class="view-header">
                     <div>
                         <h1>Settings</h1>
-                        <p class="subtitle">Startup behavior, tray preferences, and plugin management.</p>
+                        <p class="subtitle">Startup behavior, staggered launch timing, tray preferences, and plugins.</p>
                     </div>
                 </header>
 
@@ -134,6 +135,14 @@
                         </div>
                         <input id="set-autoupdate" type="checkbox" />
                     </label>
+
+                    <div class="toggle-row">
+                        <div>
+                            <strong>Staggered Startup Delay (seconds)</strong>
+                            <p>Wait this many seconds between launching each script on boot or Start All (prevents rate limits).</p>
+                        </div>
+                        <input id="set-stagger" class="num-input" type="number" min="0" max="600" value="3" />
+                    </div>
                 </div>
 
                 <div class="settings-card">
@@ -174,13 +183,13 @@
                 <div class="form-row two-col">
                     <div class="field">
                         <label>Display Name *</label>
-                        <input id="f-name" type="text" required placeholder="e.g. Steam Payment Bot" />
+                        <input id="f-name" type="text" required placeholder="e.g. My awesome script" />
                     </div>
                     <div class="field">
                         <label>Run Mode</label>
                         <select id="f-mode">
-                            <option value="daemon">Always-On (Bot / Server / Watcher)</option>
-                            <option value="interval">Scheduled Interval (Backup / Scraper)</option>
+                            <option value="daemon">Always-On (Service / Server / Watcher)</option>
+                            <option value="interval">Scheduled Interval (Backup / Recurring Task)</option>
                         </select>
                     </div>
                 </div>
@@ -189,6 +198,7 @@
                     <span>Quick runtime:</span>
                     <button type="button" class="chip" data-cmd="node">Node.js</button>
                     <button type="button" class="chip" data-cmd="python">Python</button>
+                    <button type="button" class="chip" data-cmd="cmd.exe">CMD (.bat)</button>
                     <button type="button" class="chip" data-cmd="powershell">PowerShell</button>
                     <button type="button" class="chip" data-cmd="bash">Bash</button>
                 </div>
@@ -196,7 +206,7 @@
                 <div class="field">
                     <label>Executable / Runtime *</label>
                     <div class="input-with-btn">
-                        <input id="f-command" type="text" required placeholder="node, python, or full path to .exe" />
+                        <input id="f-command" type="text" required placeholder="node, python, cmd.exe, or full path to .exe" />
                         <button type="button" id="btn-browse-cmd" class="btn-secondary small">Browse</button>
                     </div>
                 </div>
@@ -204,7 +214,7 @@
                 <div class="field">
                     <label>Script Path / Arguments</label>
                     <div class="input-with-btn">
-                        <input id="f-args" type="text" placeholder='e.g. "C:\Bots\steam\index.js" --prod' />
+                        <input id="f-args" type="text" placeholder='e.g. "C:\scripts\myfolder\index.js" or /c auto_backup.bat' />
                         <button type="button" id="btn-browse-script" class="btn-secondary small">Pick Script</button>
                     </div>
                 </div>
@@ -217,25 +227,42 @@
                     </div>
                 </div>
 
-                <div id="daemon-fields" class="form-row three-col">
-                    <div class="field">
-                        <label>Retry Base Delay (sec)</label>
-                        <input id="f-delay" type="number" min="1" value="3" />
+                <div id="daemon-fields" class="daemon-stack">
+                    <div class="form-row three-col">
+                        <div class="field">
+                            <label>Retry Base Delay (sec)</label>
+                            <input id="f-delay" type="number" min="1" value="3" />
+                        </div>
+                        <div class="field">
+                            <label>Max Restarts (0 = ∞)</label>
+                            <input id="f-max-restarts" type="number" min="0" value="10" />
+                        </div>
+                        <div class="field checkbox-field">
+                            <label><input id="f-autorestart" type="checkbox" checked /> Auto-restart on crash</label>
+                            <label><input id="f-autostart" type="checkbox" checked /> Start on app launch</label>
+                        </div>
                     </div>
-                    <div class="field">
-                        <label>Max Restarts (0 = ∞)</label>
-                        <input id="f-max-restarts" type="number" min="0" value="10" />
-                    </div>
-                    <div class="field checkbox-field">
-                        <label><input id="f-autorestart" type="checkbox" checked /> Auto-restart on crash</label>
-                        <label><input id="f-autostart" type="checkbox" checked /> Start on app launch</label>
+
+                    <div class="form-row two-col">
+                        <div class="field">
+                            <label>Periodic Restart Every (hours, 0 = off)</label>
+                            <input id="f-periodic-hours" type="number" min="0" max="500" step="0.5" value="0" placeholder="e.g. 12 or 24" />
+                        </div>
+                        <div class="field">
+                            <label>Extra Startup Delay (sec, on boot / Start All)</label>
+                            <input id="f-startup-delay" type="number" min="0" max="3600" value="0" placeholder="0" />
+                        </div>
                     </div>
                 </div>
 
-                <div id="interval-fields" class="form-row two-col hidden">
+                <div id="interval-fields" class="form-row three-col hidden">
                     <div class="field">
                         <label>Run Every (minutes)</label>
                         <input id="f-interval" type="number" min="1" value="30" />
+                    </div>
+                    <div class="field">
+                        <label>Extra Startup Delay (sec)</label>
+                        <input id="f-startup-delay-interval" type="number" min="0" max="3600" value="0" />
                     </div>
                     <div class="field checkbox-field">
                         <label><input id="f-autostart-interval" type="checkbox" checked /> Start schedule on launch</label>
@@ -280,6 +307,8 @@
             </form>
         </div>
     </div>
+
+    <div id="toast" class="toast hidden"></div>
 
     <script src="titlebar.js"></script>
     <script src="renderer.js"></script>
