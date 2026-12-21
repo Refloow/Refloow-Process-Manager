@@ -2,7 +2,7 @@
 Refloow Process Manager Official Github Repository
 </h1>
 <p align="center">
-<img width="166" height="175" alt="refloow-process-manager-logo" src="https://github.com/user-attachments/assets/ad7c1afb-e388-4e3c-8daf-0bfe970e4339" />
+<img width="150" height="150" alt="refloow-process-manager-logo" src="https://github.com/user-attachments/assets/ad7c1afb-e388-4e3c-8daf-0bfe970e4339" />
 </p>
 
 **Refloow Process Manager** is built on a simple idea: keeping your scripts, bots, and scheduled jobs running 24/7 shouldn't require living inside a command prompt.
