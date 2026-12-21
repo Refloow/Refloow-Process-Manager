@@ -21,7 +21,10 @@ jobs:
           node-version: '22.22.1'
 
       - name: Install dependencies
-        run: npm install
+        run: |
+          rm -f package-lock.json
+          npm install
+          npm install dmg-license --no-save
 
       - name: Build the Mac application
         run: npm run package:mac
