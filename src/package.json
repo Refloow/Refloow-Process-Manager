@@ -1,0 +1,148 @@
+{
+  "name": "refloow-process-manager",
+  "version": "1.0.0",
+  "description": "Auto-start, keep alive, and monitor background scripts, bots, and scheduled jobs without touching the command prompt.",
+  "main": "main.js",
+  "scripts": {
+    "start": "electron .",
+    "package": "electron-builder --win --publish never",
+    "package:mac": "electron-builder --mac --publish never",
+    "package:linux": "electron-builder --linux --publish never"
+  },
+  "author": "Veljko Vuckovic",
+  "license": "AGPL-3.0",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/Refloow/Refloow-Process-Manager.git"
+  },
+  "bugs": {
+    "url": "https://github.com/Refloow/Refloow-Process-Manager/issues"
+  },
+  "homepage": "https://github.com/Refloow/Refloow-Process-Manager#readme",
+  "keywords": [
+    "process-manager",
+    "script-manager",
+    "auto-restart",
+    "keep-alive",
+    "cron",
+    "bot-manager",
+    "automation",
+    "watchdog",
+    "refloow",
+    "electron"
+  ],
+  "dependencies": {
+    "electron-updater": "6.8.3",
+    "node-pty": "^1.1.0"
+  },
+  "devDependencies": {
+    "electron": "40.4.0",
+    "electron-builder": "26.7.0"
+  },
+  "build": {
+    "appId": "com.refloow.processmanager",
+    "productName": "Refloow Process Manager",
+    "copyright": "Copyright © Refloow",
+    "asar": true,
+    "asarUnpack": [
+      "node_modules/node-pty/**",
+      "**/*.node"
+    ],
+    "extraResources": [
+      {
+        "from": "build",
+        "to": "build",
+        "filter": [
+          "*.ico",
+          "*.png"
+        ]
+      }
+    ],
+    "electronFuses": {
+      "runAsNode": false,
+      "enableCookieEncryption": true,
+      "enableNodeOptionsEnvironmentVariable": false,
+      "enableNodeCliInspectArguments": false,
+      "enableEmbeddedAsarIntegrityValidation": false,
+      "onlyLoadAppFromAsar": true,
+      "grantFileProtocolExtraPrivileges": true
+    },
+    "directories": {
+      "output": "release"
+    },
+    "files": [
+      "**/*",
+      "!**/*.ts",
+      "!npm-debug.log*",
+      "!**/.git",
+      "!**/.vscode",
+      "!**/.idea",
+      "!**/*.map",
+      "!node_modules/.bin/**/*",
+      "!node_modules/electron/**/*",
+      "!dist/electron/**/*.js"
+    ],
+    "win": {
+      "icon": "build/icon.ico",
+      "target": [
+        {
+          "target": "nsis",
+          "arch": [
+            "x64"
+          ]
+        },
+        {
+          "target": "appx",
+          "arch": [
+            "x64"
+          ]
+        }
+      ]
+    },
+    "appx": {
+      "identityName": "Refloow.RefloowProcessManager",
+      "publisher": "CN=8281F212-0778-4AAA-A785-4B72BFF348A9",
+      "publisherDisplayName": "Refloow",
+      "applicationId": "RefloowProcessManager",
+      "backgroundColor": "transparent"
+    },
+    "mac": {
+      "icon": "img/iconMAC.png",
+      "target": [
+        "dmg",
+        "zip"
+      ]
+    },
+    "linux": {
+      "icon": "build/refloow-process-manager-logo.png",
+      "target": [
+        "AppImage",
+        "deb",
+        "snap"
+      ],
+      "category": "Utility",
+      "maintainer": "Veljko Vuckovic <legal@refloow.com>",
+      "description": "Auto-start, keep alive, and monitor background scripts, bots, and scheduled jobs from one clean desktop dashboard."
+    },
+    "snap": {
+      "summary": "Auto-start, keep alive, and monitor scripts, bots, and scheduled jobs",
+      "description": "Refloow Process Manager keeps your scripts, bots, and scheduled jobs running 24/7 with automatic crash recovery, staggered startup, periodic restarts, live color logs, and optional Pingdoe cloud heartbeat alerts.",
+      "confinement": "classic"
+    },
+    "publish": {
+      "provider": "github",
+      "owner": "Refloow",
+      "repo": "Refloow-Process-Manager"
+    },
+    "npmRebuild": false,
+    "nsis": {
+      "oneClick": false,
+      "allowToChangeInstallationDirectory": true,
+      "installerIcon": "build/icon.ico",
+      "shortcutName": "Refloow Process Manager",
+      "createDesktopShortcut": true,
+      "perMachine": false,
+      "uninstallDisplayName": "Refloow Process Manager"
+    }
+  }
+}
